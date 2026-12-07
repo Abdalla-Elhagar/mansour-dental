@@ -2,7 +2,7 @@ import { useRef } from "react";
 import "./ui.css";
 
 // كارت بيميل 3D مع المؤشر وفيه لمعة بتتبعه
-export default function TiltCard({ as: Tag = "article", max = 14, className = "", children }) {
+export default function TiltCard({ as: Tag = "article", max = 14, className = "", children, ...props }) {
   const ref = useRef(null);
   const onMove = (e) => {
     const el = ref.current, r = el.getBoundingClientRect();
@@ -12,5 +12,5 @@ export default function TiltCard({ as: Tag = "article", max = 14, className = ""
     el.style.setProperty("--my", `${y * 100}%`);
   };
   const onLeave = () => { ref.current.style.transform = ""; };
-  return <Tag ref={ref} className={`tilt ${className}`} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</Tag>;
+  return <Tag {...props} ref={ref} className={`tilt ${className}`} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</Tag>;
 }

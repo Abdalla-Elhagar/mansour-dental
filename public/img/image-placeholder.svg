@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#eef3f6"/>
+  <rect x="280" y="185" width="240" height="190" rx="20" stroke="#90a4ae" stroke-width="12"/>
+  <circle cx="455" cy="245" r="22" fill="#90a4ae"/>
+  <path d="m300 345 68-70 54 54 38-37 40 53H300Z" fill="#90a4ae"/>
+  <text x="400" y="440" fill="#607d8b" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">Add your image</text>
+</svg>

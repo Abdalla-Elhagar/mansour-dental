@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, X } from "lucide-react";
 
+function handleImageError(event) {
+  const image = event.currentTarget;
+  if (image.dataset.fallbackApplied) return;
+  image.dataset.fallbackApplied = "true";
+  image.src = "/img/image-placeholder.svg";
+}
+
 function ComparisonSurface({
   item,
   split,
@@ -69,6 +76,7 @@ function ComparisonSurface({
           loading="lazy"
           decoding="async"
           draggable="false"
+          onError={handleImageError}
         />
         <img
           className="comparison__after"
@@ -78,6 +86,7 @@ function ComparisonSurface({
           decoding="async"
           draggable="false"
           style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+          onError={handleImageError}
         />
         <span className="comparison__label comparison__label--before">قبل</span>
         <span className="comparison__label comparison__label--after">بعد</span>

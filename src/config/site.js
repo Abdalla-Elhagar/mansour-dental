@@ -13,8 +13,8 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "الخدمات", to: "/#services" },
-  { label: "قبل وبعد", to: "/results" },
-  { label: "من نحن", to: "/about" },
+  { label: "قبل وبعد", to: "/#results" },
+  { label: "من نحن", to: "/#about" },
   { label: "تواصل معنا", to: "/#contact" },
 ];
 

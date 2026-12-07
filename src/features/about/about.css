@@ -1,0 +1,224 @@
+.about-page {
+  padding-top: 72px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.about-hero {
+  position: relative;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(77, 180, 240, 0.18), transparent 26rem),
+    linear-gradient(135deg, #eef5fb, #fff);
+}
+
+.about-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.about-hero__image {
+  position: relative;
+  height: clamp(330px, 38vw, 520px);
+  border: 10px solid rgba(255, 255, 255, 0.82);
+  border-radius: 36px;
+  background: var(--wall);
+  box-shadow: 0 28px 70px -35px rgba(14, 42, 82, 0.7);
+  transform: perspective(1000px) rotateY(3deg);
+  transform-style: preserve-3d;
+}
+
+.about-hero__image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  object-fit: cover;
+  transform: translateZ(18px);
+}
+
+.about-hero__orb {
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 120px;
+  height: 120px;
+  border: 18px solid rgba(77, 180, 240, 0.28);
+  border-radius: 50%;
+  transform: translateZ(35px);
+}
+
+.about-hero__content {
+  direction: rtl;
+}
+
+.about-hero__eyebrow,
+.team-heading > span {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: var(--blue);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.about-hero h1 {
+  margin-bottom: 1rem;
+  color: var(--navy);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 800;
+}
+
+.about-hero__content p {
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+}
+
+.team-section {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  perspective: 1400px;
+}
+
+.team-heading {
+  margin-bottom: clamp(2.2rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.team-heading h2 {
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+}
+
+.team-list {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.doctor-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 109, 170, 0.11);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(77, 180, 240, 0.09), transparent 45%),
+    #fff;
+  box-shadow: 0 24px 70px -38px rgba(14, 42, 82, 0.55);
+  transform-style: preserve-3d;
+  direction: ltr;
+}
+
+.doctor-card--reverse {
+  grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+}
+
+.doctor-card--reverse .doctor-card__image {
+  order: 2;
+}
+
+.doctor-card__image {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  background: var(--wall);
+  transform: translateZ(22px);
+}
+
+.doctor-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 55%, rgba(14, 42, 82, 0.12));
+  pointer-events: none;
+}
+
+.doctor-card__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s ease;
+}
+
+.doctor-card:hover .doctor-card__image img {
+  transform: scale(1.025);
+}
+
+.doctor-card__number {
+  position: absolute;
+  z-index: 2;
+  right: 1.2rem;
+  bottom: 1rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 8px 22px rgba(14, 42, 82, 0.35);
+}
+
+.doctor-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  direction: rtl;
+  transform: translateZ(34px);
+}
+
+.doctor-card__specialty {
+  margin-bottom: 0.55rem;
+  color: var(--blue);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.doctor-card h3 {
+  margin-bottom: 0.8rem;
+  color: var(--navy);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+}
+
+.doctor-card__content p {
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 860px) {
+  .about-hero__grid,
+  .doctor-card,
+  .doctor-card--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero__image {
+    height: 350px;
+  }
+
+  .doctor-card--reverse .doctor-card__image {
+    order: 0;
+  }
+
+  .doctor-card__image,
+  .doctor-card__image img {
+    min-height: 320px;
+  }
+
+  .doctor-card__content {
+    padding: 1.7rem 1.4rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__image,
+  .doctor-card,
+  .doctor-card__image img {
+    transform: none;
+  }
+}

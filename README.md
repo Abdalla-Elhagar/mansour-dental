@@ -21,6 +21,7 @@ src/
 │  └─ components/          Hero · Tooth3D · ServicesSection · ServiceCard · AboutPreview · ContactCta
 └─ pages/                  Home · About (فاضية) · Booking (فاضية)
 ```
-- الفيديو: `public/videos/hero.mp4` (MP4 H.264، بدون صوت، أقل من 8MB) + صورة احتياطية `hero-poster.jpg`.
+- الهيرو: ثلاث صور سلايدر في `public/img/sl1.png`, `public/img/sl2.png`, و`public/img/sl3.png`. المسارات قابلة للتعديل داخل `src/features/home/components/Hero.jsx`.
 - الاستيراد بـ `@/` معناه `src/` (مثال: `@/components/ui/Button.jsx`).
-- صفحة المقارنات: `/results`. الصور الحالية توضيحية فقط؛ استخدم صور الحالات الفعلية بعد موافقة أصحابها.
+- صفحة المقارنات: `/results`. صور الحالات مصنفة حسب الخدمة، ولا تُنشر إلا بعد موافقة أصحابها. أسماء الصور موجودة في `public/img/README.md`.
+- صفحة من نحن: `src/data/team.js` لتعديل مسارات وأسماء ووصف الدكاترة. الصورة الرئيسية الافتراضية `public/img/about-team.jpg`.

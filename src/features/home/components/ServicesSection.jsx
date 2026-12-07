@@ -4,7 +4,7 @@ import Reveal from "@/components/ui/Reveal.jsx";
 import ServiceCard from "./ServiceCard.jsx";
 import { SERVICES } from "@/data/services.js";
 
-export default function ServicesSection() {
+export default function ServicesSection({ onSelectService }) {
   return (
     <Section id="services" tint>
       <Reveal>
@@ -13,7 +13,7 @@ export default function ServicesSection() {
       <div className="services-grid">
         {SERVICES.map(({ id, ...service }, i) => (
           <Reveal key={id} variant="flip" delay={(i % 5) * 70}>
-            <ServiceCard {...service} />
+            <ServiceCard id={id} {...service} onSelect={onSelectService} />
           </Reveal>
         ))}
       </div>

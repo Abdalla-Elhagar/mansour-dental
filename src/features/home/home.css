@@ -1,6 +1,12 @@
 /* Hero */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:var(--deep)}
-.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__slides{position:absolute;inset:0;overflow:hidden;background:var(--deep)}
+.hero__slide{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;opacity:0;transform:scale(1);filter:saturate(.92);transition:opacity 1.2s ease}
+.hero__slide.is-active{opacity:1;animation:heroZoom 6s ease-in-out both}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.075)}}
+.hero__dots{position:absolute;z-index:4;right:clamp(1.2rem,4vw,3.5rem);bottom:2rem;display:flex;gap:.55rem;direction:ltr}
+.hero__dots button{width:9px;height:9px;padding:0;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s,background .25s}
+.hero__dots button.is-active{width:32px;background:#fff}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,42,82,.92) 10%,rgba(23,63,122,.6) 55%,rgba(31,109,170,.35))}
 .hero__in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding-top:96px;padding-bottom:64px}
 .hero__text{color:#fff}
@@ -21,14 +27,23 @@
 
 /* Services */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem;perspective:1200px}
+.service{display:block;width:100%;border:0;text-align:right;color:inherit;text-decoration:none;cursor:pointer;font:inherit}
 .service__icon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin-bottom:1rem;color:#fff;background:linear-gradient(160deg,var(--sky),var(--navy));box-shadow:0 10px 18px -6px rgba(31,109,170,.6);transform:translateZ(30px)}
 .service h3{font-size:1.08rem;color:var(--navy);margin-bottom:.4rem;transform:translateZ(18px)}
 .service p{font-size:.95rem;color:var(--muted)}
 
 /* About preview */
-.about-preview{max-width:720px;margin-inline:auto;text-align:center}
-.about-preview h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--navy);margin-bottom:.6rem;font-weight:800}
-.about-preview p{font-size:1.15rem;color:var(--muted);margin:0 auto 1.8rem}
+.about-preview{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,5vw,5rem);direction:ltr}
+.about-preview__image{position:relative;min-height:390px;border-radius:30px;overflow:hidden;background:var(--wall);box-shadow:0 28px 65px -38px rgba(14,42,82,.75);transform:perspective(1000px) rotateY(2deg);transition:transform .5s ease}
+.about-preview:hover .about-preview__image{transform:perspective(1000px) rotateY(0) translateY(-4px)}
+.about-preview__image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-preview__image::after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 48%,rgba(14,42,82,.25))}
+.about-preview__experience{position:absolute;z-index:2;right:1.2rem;bottom:1.2rem;display:grid;padding:.9rem 1.1rem;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(14,42,82,.82);color:#fff;backdrop-filter:blur(10px);direction:rtl}
+.about-preview__experience strong{font-size:1.1rem}.about-preview__experience span{font-size:.78rem;opacity:.85}
+.about-preview__content{direction:rtl}
+.about-preview__eyebrow{display:inline-block;margin-bottom:.55rem;color:var(--blue);font-size:.92rem;font-weight:800}
+.about-preview h2{font-size:clamp(1.9rem,3.8vw,2.8rem);color:var(--navy);margin-bottom:.8rem;font-weight:800}
+.about-preview p{font-size:1.08rem;line-height:1.9;color:var(--muted);margin-bottom:1.7rem}
 
 /* Contact CTA */
 .contact{padding-top:0}
@@ -39,8 +54,11 @@
 @media (max-width:860px){
   .hero__in{grid-template-columns:1fr}
   .tooth-stage{min-height:300px;order:-1}.tooth{scale:.7}
+  .about-preview{grid-template-columns:1fr;gap:1.5rem}
+  .about-preview__image{min-height:300px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero__video{display:none}
+  .hero__slide{transition:none}
+  .hero__slide.is-active{animation:none}
   .hero{background:linear-gradient(135deg,var(--blue),var(--deep))}
 }
